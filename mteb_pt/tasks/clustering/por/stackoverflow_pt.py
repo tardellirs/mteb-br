@@ -26,6 +26,7 @@ class StackoverflowPtClustering(AbsTaskClustering):
             "the Portuguese Stack Overflow (pt.stackoverflow.com) into 10 "
             "technology tags (python, java, php, javascript, android, mysql, c#, "
             "html, css, c). Programming domain."
+            " Task constructed for MTEB-BR (Stekel, 2026) from questions retrieved via the Stack Exchange API."
         ),
         reference="https://pt.stackoverflow.com/",
         dataset={
@@ -45,11 +46,21 @@ class StackoverflowPtClustering(AbsTaskClustering):
         annotations_creators="derived",
         dialect=["brazilian"],
         sample_creation="found",
-        bibtex_citation=r"""@misc{ptstackoverflow,
-    title        = {Portuguese Stack Overflow (pt.stackoverflow.com)},
-    author       = {{Stack Exchange Inc.}},
-    howpublished = {Community Q\&A site; data via the Stack Exchange API, content licensed CC-BY-SA-4.0},
-    url          = {https://pt.stackoverflow.com/},
+        bibtex_citation=r"""@misc{stekel2026mtebbr,
+  archiveprefix = {arXiv},
+  author = {Stekel, Tardelli Ronan Coelho},
+  eprint = {2607.04581},
+  primaryclass = {cs.CL},
+  title = {{MTEB-BR}: A Text Embedding Benchmark for {B}razilian {P}ortuguese},
+  url = {https://arxiv.org/abs/2607.04581},
+  year = {2026},
+}
+
+@misc{ptstackoverflow,
+  author = {{Stack Exchange Inc.}},
+  howpublished = {Community Q\&A site; data via the Stack Exchange API, content licensed CC-BY-SA-4.0},
+  title = {Portuguese Stack Overflow (pt.stackoverflow.com)},
+  url = {https://pt.stackoverflow.com/},
 }""",
     )
 

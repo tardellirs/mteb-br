@@ -35,6 +35,7 @@ class WikipediaPTCategoriesClusteringP2P(AbsTaskClustering):
             "Tecnologia, Animais, Plantas, Medicina, Filosofia, Astronomia). "
             "Articles sampled via MediaWiki API category traversal (depth 2) "
             "of curated root categories; first paragraph from the `extracts` API."
+            " Task constructed for MTEB-BR (Stekel, 2026)."
         ),
         reference="https://huggingface.co/datasets/MTEB-BR/wikipedia-categories",
         dataset={
@@ -54,12 +55,14 @@ class WikipediaPTCategoriesClusteringP2P(AbsTaskClustering):
         annotations_creators="derived",
         dialect=["brazilian"],
         sample_creation="found",
-        bibtex_citation=r"""@misc{mtebpt2026wikicat,
-  title  = {Wikipedia-PT Categories: a clustering benchmark for Brazilian Portuguese},
+        bibtex_citation=r"""@misc{stekel2026mtebbr,
+  archiveprefix = {arXiv},
   author = {Stekel, Tardelli Ronan Coelho},
-  year   = {2026},
-  howpublished = {HuggingFace Dataset},
-  note   = {Available at \url{https://huggingface.co/datasets/MTEB-BR/wikipedia-categories}},
+  eprint = {2607.04581},
+  primaryclass = {cs.CL},
+  title = {{MTEB-BR}: A Text Embedding Benchmark for {B}razilian {P}ortuguese},
+  url = {https://arxiv.org/abs/2607.04581},
+  year = {2026},
 }""",
     )
 

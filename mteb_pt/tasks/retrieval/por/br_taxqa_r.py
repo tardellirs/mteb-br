@@ -1,7 +1,7 @@
 """BR-TaxQA-R — Brazilian tax-law information retrieval.
 
 Reference: https://huggingface.co/datasets/unicamp-dl/BR-TaxQA-R
-Original paper: Fernandes et al. 2025
+Original paper: Domingos Júnior et al., BRACIS 2025 (arXiv:2505.15916)
 
 BR-TaxQA-R packages:
 - 478 legal documents (Brazilian tax law: Leis, Decretos, INs, etc.)
@@ -69,14 +69,15 @@ class BRTaxQAR(AbsTaskRetrieval):
         annotations_creators="expert-annotated",
         dialect=["brazilian"],
         sample_creation="created",
-        bibtex_citation=r"""@misc{junior-etal-2025-brtaxqar,
-    title = {{BR-TaxQA-R}: A Dataset for Question Answering with References for {B}razilian Personal Income Tax Law, including case law},
-    author = {Domingos J{\'u}nior, Juvenal and Faria, Augusto and de Oliveira, E. Seiti and de Brito, Erick and Teotonio, Matheus and Assump{\c{c}}{\~a}o, Andre and Carmo, Diedre and Lotufo, Roberto and Pereira, Jayr},
-    year = {2025},
-    eprint = {2505.15916},
-    archivePrefix = {arXiv},
-    primaryClass = {cs.CL},
-    url = {https://arxiv.org/abs/2505.15916},
+        bibtex_citation=r"""@inproceedings{junior-etal-2025-brtaxqar,
+  address = {Porto Alegre, RS, Brasil},
+  author = {Domingos J{\'u}nior, Juvenal and Faria, Augusto and Oliveira, E. Seiti and Brito, Erick and Teotonio, Matheus and Assump{\c{c}}{\~a}o, Andre and Carmo, Diedre and Lotufo, Roberto and Pereira, Jayr},
+  booktitle = {Proceedings of the 35th Brazilian Conference on Intelligent Systems (BRACIS)},
+  pages = {208--222},
+  publisher = {SBC},
+  title = {{BR-TaxQA-R}: A Dataset for Question Answering with References for {B}razilian Personal Income Tax Law, Including Case Law},
+  url = {https://sol.sbc.org.br/index.php/bracis/article/view/40777},
+  year = {2025},
 }""",
     )
 

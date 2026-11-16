@@ -148,17 +148,23 @@ Contributions, corrections, and discussion all welcome via Issues or HF Discussi
 
 ## Citation
 
+If you use MTEB-BR, please cite the paper:
+
 ```bibtex
-@misc{mteb-br-2026,
-  title  = {MTEB-BR: A Text Embedding Benchmark for Brazilian Portuguese},
-  author = {Stekel, Tardelli R. C.},
-  year   = {2026},
-  doi    = {10.5281/zenodo.21087217},
-  url    = {https://doi.org/10.5281/zenodo.21087217}
+@misc{stekel2026mtebbr,
+  title         = {{MTEB-BR}: A Text Embedding Benchmark for {B}razilian {P}ortuguese},
+  author        = {Stekel, Tardelli Ronan Coelho},
+  year          = {2026},
+  eprint        = {2607.04581},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2607.04581}
 }
 ```
 
-If you used a specific task novel to this benchmark, please also cite the original task dataset.
+If you use a specific task, please also cite its original dataset (each task's `bibtex_citation` in `mteb_pt/tasks/`).
+
+The archived software release is available on Zenodo: [10.5281/zenodo.21087217](https://doi.org/10.5281/zenodo.21087217).
 
 ## License
 

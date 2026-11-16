@@ -29,6 +29,7 @@ class FaqBacenRetrieval(AbsTaskRetrieval):
             "financial/banking regulation, from the Banco Central do Brasil "
             "(BACEN) public FAQ. 373 test questions over a pool of 1673 unique "
             "regulatory answers. Native PT-BR; financial/government domain."
+            " Retrieval formulation constructed for MTEB-BR (Stekel, 2026) from the Itau-Unibanco/FAQ_BACEN dataset."
         ),
         reference="https://huggingface.co/datasets/Itau-Unibanco/FAQ_BACEN",
         dataset={
@@ -48,11 +49,21 @@ class FaqBacenRetrieval(AbsTaskRetrieval):
         annotations_creators="derived",
         dialect=["brazilian"],
         sample_creation="found",
-        bibtex_citation=r"""@misc{faq_bacen,
-    title        = {{FAQ-BACEN}: a question-answering dataset from the {B}razilian {C}entral {B}ank public FAQ},
-    author       = {{Ita\'u Unibanco}},
-    howpublished = {HuggingFace dataset \texttt{Itau-Unibanco/FAQ\_BACEN}, sourced from the Banco Central do Brasil FAQ},
-    url          = {https://huggingface.co/datasets/Itau-Unibanco/FAQ_BACEN},
+        bibtex_citation=r"""@misc{stekel2026mtebbr,
+  archiveprefix = {arXiv},
+  author = {Stekel, Tardelli Ronan Coelho},
+  eprint = {2607.04581},
+  primaryclass = {cs.CL},
+  title = {{MTEB-BR}: A Text Embedding Benchmark for {B}razilian {P}ortuguese},
+  url = {https://arxiv.org/abs/2607.04581},
+  year = {2026},
+}
+
+@misc{faq_bacen,
+  author = {{Ita\'u Unibanco}},
+  howpublished = {HuggingFace dataset \texttt{Itau-Unibanco/FAQ\_BACEN}, sourced from the Banco Central do Brasil FAQ},
+  title = {{FAQ-BACEN}: a question-answering dataset from the {B}razilian {C}entral {B}ank public FAQ},
+  url = {https://huggingface.co/datasets/Itau-Unibanco/FAQ_BACEN},
 }""",
     )
 
