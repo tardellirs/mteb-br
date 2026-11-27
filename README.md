@@ -17,11 +17,20 @@ A public benchmark for evaluating text embedding models on **native Brazilian Po
 
 **Live leaderboard**: <https://huggingface.co/spaces/MTEB-BR/leaderboard>
 
+## Versions
+
+| Version | Tasks | Models | Where |
+|---|---|---|---|
+| **MTEB-BR (por, v1)**: current | 21 | **136**: 130 on all 21 tasks (110 open-weight + 20 commercial APIs), plus 6 retrieval-only late-interaction models | [Live leaderboard](https://huggingface.co/spaces/MTEB-BR/leaderboard) · being upstreamed to `mteb` ([#5936](https://github.com/embeddings-benchmark/mteb/pull/5936)) |
+| Paper version | 22 | 93: 73 open-weight + 20 commercial APIs | [arXiv 2607.04581](https://arxiv.org/abs/2607.04581) · [paper leaderboard](https://mteb-br-leaderboard.static.hf.space/paper-v0/index.html) · this package (tag [`paper-v0`](https://github.com/tardellirs/mteb-br/tree/paper-v0)) |
+
+v1 drops PortuLexRRIP and pins newer dataset revisions. The code in this repository is the **paper version**. Once v1 is merged into `mteb`, it will be available directly as `mteb.get_benchmark("MTEB-BR (por, v1)")`.
+
 ## What it is
 
-- **22 tasks** from **native** PT-BR sources — created or mined in Portuguese, **no machine translation**
+- **21 tasks** (v1; 22 in the paper version) from **native** PT-BR sources — created or mined in Portuguese, **no machine translation**
 - **7 MTEB task-types**: Classification, Multi-label Classification, Pair Classification, STS, Clustering, Retrieval, Reranking
-- **93 models** evaluated — 73 open-weight **and** 20 commercial-API models
+- **136 models** on the live leaderboard — open-weight **and** commercial-API models
 - Per-task scores, per-query parquets, and reproduction scripts all public
 
 The suite spans domains including hate speech, toxicity, fact-checking, legal, medical, financial, scientific, encyclopedic, and programming text. See [`HEADLINE_TASKS`](mteb_pt/__init__.py).
@@ -92,7 +101,7 @@ tests/
 
 ## Task suite (22 tasks)
 
-Each task wrapper pins its source dataset to a specific revision SHA. All sources are native PT-BR (no machine translation).
+Each task wrapper pins its source dataset to a specific revision SHA. All sources are native PT-BR (no machine translation). v1 uses the same tasks **except PortuLexRRIP**.
 
 | Task | Type | Source |
 |---|---|---|
