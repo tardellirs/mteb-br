@@ -1,15 +1,13 @@
 name: Submit a model
-description: Add a new embedding model to the MTEB Portuguese leaderboard
+description: Ask for a model to be evaluated and added to the MTEB-BR (por, v1) leaderboard
 title: "[Model] <model_id>"
 labels: ["submission", "needs-review"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing! Before submitting, please make sure you have:
-        1. The model's HuggingFace `org/repo` (or commercial vendor product name)
-        2. Per-task JSON result files for the 16 headline tasks
-        3. A reproducible evaluation command
+        Thanks for contributing! **We run every model ourselves** on MTEB-BR (por, v1), so you don't need to send result files.
+        Results computed with this repository's `mteb_pt` package use the paper version (older dataset revisions) and can't be added to the live leaderboard.
 
   - type: input
     id: model_id
@@ -19,6 +17,12 @@ body:
       placeholder: org/repo-name
     validations:
       required: true
+
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: Commit SHA to evaluate (leave blank for the latest `main`)
 
   - type: dropdown
     id: model_type
@@ -31,63 +35,24 @@ body:
       required: true
 
   - type: input
-    id: params
-    attributes:
-      label: Parameter count (millions, if known)
-      placeholder: "300, 7600, etc. — leave blank for closed APIs"
-
-  - type: input
     id: license
     attributes:
       label: License
       placeholder: "apache-2.0, mit, gemma, proprietary, etc."
 
   - type: textarea
-    id: scores
+    id: loading
     attributes:
-      label: Headline scores
-      description: Paste per-task scores in the format `task=value` (one per line). At minimum we need the 16 headline tasks.
-      placeholder: |
-        hatebr=0.831
-        offcombr=0.754
-        tweetsentbr=0.653
-        toxsynpt=0.859
-        inferbr=0.875
-        assinrte=0.876
-        assinsts=0.789
-        medptclustering=0.749
-        wikipediaptcategoriesclusteringp2p=0.694
-        quati=0.544
-        juristcu=0.619
-        brtaxqar=0.373
-        faquadir=0.841
-        medptretrieval=0.777
-        quatireranking=0.613
-        juristcureranking=0.765
+      label: How to load and run it
+      description: Prompts/instructions per task type, pooling, max length, dtype, `trust_remote_code`, extra packages. A link to the model card is fine if it covers this.
     validations:
       required: true
 
   - type: textarea
-    id: reproduction
+    id: training_data
     attributes:
-      label: Reproduction command
-      description: Provide a runnable command (Python snippet, shell script, or `mteb` CLI invocation) that reproduces these numbers from scratch.
-      placeholder: |
-        python -m mteb \
-          --model intfloat/multilingual-e5-large-instruct \
-          --tasks HateBR OffComBR TweetSentBR ToxSynPT InferBR AssinRTE AssinSTS \
-                  MedPTClustering WikipediaPTCategoriesClusteringP2P \
-                  Quati JurisTCU BRTaxQAR FaQuADIR MedPTRetrieval \
-                  QuatiReranking JurisTCUReranking \
-          --output_folder ./results
-    validations:
-      required: true
-
-  - type: textarea
-    id: json_attachment
-    attributes:
-      label: Per-task JSON files
-      description: Either paste a link to a GitHub gist / HF dataset with the JSONs, or attach them by dragging-and-dropping into this textbox after creating the issue.
+      label: Training data
+      description: Datasets used for training or distillation. Say explicitly whether any MTEB-BR source dataset (or its train split) was used.
     validations:
       required: true
 
@@ -96,7 +61,5 @@ body:
     attributes:
       label: Pre-submission checklist
       options:
-        - label: I confirm scores were obtained with default model config (no fine-tuning on benchmark tasks)
-          required: true
-        - label: I confirm no contamination — the model was not trained on any of the 16 task datasets
+        - label: The model was not trained on the test splits of any MTEB-BR task
           required: true

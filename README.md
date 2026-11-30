@@ -56,6 +56,8 @@ mteb.evaluate(model, tasks=[task])
 
 Or run the **full 22-task suite** in one command (resumable; spot / block-volume friendly):
 
+> **Note:** this package runs the **paper version** (22 tasks; 15 of them pinned to older dataset revisions than v1). Its scores are **not comparable** with the live v1 leaderboard. To get a model on the leaderboard, see [Submit a new model](#submit-a-new-model).
+
 ```bash
 python scripts/run_mteb_por_v2.py intfloat/multilingual-e5-large-instruct
 ```
@@ -132,12 +134,16 @@ If you cite a specific task, please cite its **original source** alongside this 
 
 ## Submit a new model
 
-Two channels, pick whichever fits:
+**We run every model ourselves** on MTEB-BR (por, v1), so all leaderboard numbers come from one pipeline with the same pinned dataset revisions. You don't need to send result files.
 
-- **HF Discussion** on the leaderboard Space → [open a thread](https://huggingface.co/spaces/MTEB-BR/leaderboard/discussions/new) and attach the eval JSONs
-- **GitHub Issue** → use the [model submission template](https://github.com/tardellirs/mteb-br/issues/new?template=submit-model.yml)
+Open a [GitHub issue](https://github.com/tardellirs/mteb-br/issues/new?template=submit-model.yml) or a [discussion on the results dataset](https://huggingface.co/datasets/MTEB-BR/mteb-pt-results/discussions/new) with:
 
-Required: (1) `model_id`; (2) per-task result JSONs for the 22 tasks; (3) a reproducible evaluation command (e.g. `python scripts/run_mteb_por_v2.py <model_id>`). We re-run a sample of submissions before merging. Closed-API models accepted (verified against the vendor's official endpoint).
+1. the model id (and revision, if not `main`);
+2. how to load it: prompts/instructions, pooling, max length, `trust_remote_code`, extra packages;
+3. the license;
+4. the training data, in particular whether any MTEB-BR source dataset was used.
+
+Results computed with this package or `scripts/run_mteb_por_v2.py` use the paper version and **cannot be merged into the live leaderboard**. Once v1 is merged into `mteb`, `mteb.get_benchmark("MTEB-BR (por, v1)")` will reproduce the leaderboard setup directly. Closed-API models are accepted; we run them against the vendor's official endpoint.
 
 ## Propose a new task
 
