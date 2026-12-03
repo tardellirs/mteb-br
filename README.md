@@ -26,6 +26,8 @@ A public benchmark for evaluating text embedding models on **native Brazilian Po
 
 v1 drops PortuLexRRIP and pins newer dataset revisions. The code in this repository is the **paper version**. Once v1 is merged into `mteb`, it will be available directly as `mteb.get_benchmark("MTEB-BR (por, v1)")`.
 
+> **Known issue (paper version):** the paper-version scores for `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (ranked 93rd, 22-task mean 0.248) are not valid. mteb 2.16.1 pinned that model to revision `bf3bf13`, whose tokenizer loads as a `BertTokenizer` under transformers v5 and turns most Portuguese words into `<unk>`. The model repo fixed this in `e8f8c21`, which v1 uses, so see the live leaderboard for this model's scores. Details in [#2](https://github.com/tardellirs/mteb-br/issues/2).
+
 ## What it is
 
 - **21 tasks** (v1; 22 in the paper version) from **native** PT-BR sources — created or mined in Portuguese, **no machine translation**
