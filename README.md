@@ -21,7 +21,7 @@ A public benchmark for evaluating text embedding models on **native Brazilian Po
 
 | Version | Tasks | Models | Where |
 |---|---|---|---|
-| **MTEB-BR (por, v1)**: current | 21 | **179**: 162 on all 21 tasks (139 open-weight + 23 commercial APIs), plus 17 retrieval-only models (16 late-interaction + BM25) | [Live leaderboard](https://huggingface.co/spaces/MTEB-BR/leaderboard) · being upstreamed to `mteb` ([#5936](https://github.com/embeddings-benchmark/mteb/pull/5936)) |
+| **MTEB-BR (por, v1)**: current | 21 | **179**: 161 on all 21 tasks (138 open-weight + 23 commercial APIs), plus 18 search-only models (16 late-interaction, shimmer, BM25) | [Live leaderboard](https://huggingface.co/spaces/MTEB-BR/leaderboard) · being upstreamed to `mteb` ([#5936](https://github.com/embeddings-benchmark/mteb/pull/5936)) |
 | Paper version | 22 | 93: 73 open-weight + 20 commercial APIs | [arXiv 2607.04581](https://arxiv.org/abs/2607.04581) · [paper leaderboard](https://mteb-br-leaderboard.static.hf.space/paper-v0/index.html) · this package (tag [`paper-v0`](https://github.com/tardellirs/mteb-br/tree/paper-v0)) |
 
 v1 drops PortuLexRRIP and pins newer dataset revisions. The code in this repository is the **paper version**. Once v1 is merged into `mteb`, it will be available directly as `mteb.get_benchmark("MTEB-BR (por, v1)")`.
