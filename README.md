@@ -21,7 +21,7 @@ A public benchmark for evaluating text embedding models on **native Brazilian Po
 
 | Version | Tasks | Models | Where |
 |---|---|---|---|
-| **MTEB-BR (por, v1)**: current | 21 | **185**: 166 on all 21 tasks (143 open-weight + 23 commercial APIs), plus 19 search-only models (17 late-interaction, shimmer, BM25) | [Live leaderboard](https://huggingface.co/spaces/MTEB-BR/leaderboard) · being upstreamed to `mteb` ([#5936](https://github.com/embeddings-benchmark/mteb/pull/5936)) |
+| **MTEB-BR (por, v1)**: current | 21 | **186**: 167 on all 21 tasks (144 open-weight + 23 commercial APIs), plus 19 search-only models (17 late-interaction, shimmer, BM25) | [Live leaderboard](https://huggingface.co/spaces/MTEB-BR/leaderboard) · being upstreamed to `mteb` ([#5936](https://github.com/embeddings-benchmark/mteb/pull/5936)) |
 | Paper version | 22 | 93: 73 open-weight + 20 commercial APIs | [arXiv 2607.04581](https://arxiv.org/abs/2607.04581) · [paper leaderboard](https://mteb-br-leaderboard.static.hf.space/paper-v0/index.html) · this package (tag [`paper-v0`](https://github.com/tardellirs/mteb-br/tree/paper-v0)) |
 
 v1 drops PortuLexRRIP and pins newer dataset revisions. The code in this repository is the **paper version**. Once v1 is merged into `mteb`, it will be available directly as `mteb.get_benchmark("MTEB-BR (por, v1)")`.
@@ -30,7 +30,7 @@ v1 drops PortuLexRRIP and pins newer dataset revisions. The code in this reposit
 
 - **21 tasks** (v1; 22 in the paper version) from **native** PT-BR sources — created or mined in Portuguese, **no machine translation**
 - **7 MTEB task-types**: Classification, Multi-label Classification, Pair Classification, STS, Clustering, Retrieval, Reranking
-- **185 models** on the live leaderboard — open-weight **and** commercial-API models
+- **186 models** on the live leaderboard — open-weight **and** commercial-API models
 - Per-task scores, per-query parquets, and reproduction scripts all public
 
 The suite spans domains including hate speech, toxicity, fact-checking, legal, medical, financial, scientific, encyclopedic, and programming text. See [`HEADLINE_TASKS`](mteb_pt/__init__.py).
