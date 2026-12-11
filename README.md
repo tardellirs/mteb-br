@@ -26,6 +26,18 @@ A public benchmark for evaluating text embedding models on **native Brazilian Po
 
 v1 drops PortuLexRRIP and pins newer dataset revisions. The code in this repository is the **paper version**. Once v1 is merged into `mteb`, it will be available directly as `mteb.get_benchmark("MTEB-BR (por, v1)")`.
 
+### Known issues in the paper version
+
+The paper-version scores of three models come from broken runs under transformers v5 and understate those models. Use their v1 scores instead.
+
+| Model | What went wrong in the paper run | Mean change in v1 (16 non-clustering tasks) |
+|---|---|---|
+| `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Revision `bf3bf13` has no `tokenizer_class`, so the tokenizer loads as `BertTokenizer` and most Portuguese words become `<unk>`. The model repo fixed this in `e8f8c21`. | +0.30 |
+| `intfloat/e5-mistral-7b-instruct` | transformers v5 ignores `add_eos_token` in `tokenizer_config.json`, so `</s>` was not appended and last-token pooling used the wrong token. | +0.20 |
+| `nvidia/llama-embed-nemotron-8b` | Ran at revision `aa3b43a` through the generic Sentence Transformers wrapper instead of the model's own loader. | +0.31 |
+
+`rufimelo/Legal-BERTimbau-sts-large` also scores higher in v1 (+0.10) with the same revision and loader; we have not found the cause yet. As a result, the paper's statement that the 22-task mean ranges from 0.248 (paraphrase-multilingual-MiniLM-L12-v2) to 0.682 is wrong, and so are the ranks of these models. An erratum will follow in the next arXiv revision. Reported in [#2](https://github.com/tardellirs/mteb-br/issues/2).
+
 ## What it is
 
 - **21 tasks** (v1; 22 in the paper version) from **native** PT-BR sources — created or mined in Portuguese, **no machine translation**
