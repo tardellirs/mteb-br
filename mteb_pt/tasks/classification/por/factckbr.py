@@ -46,7 +46,7 @@ class FactckBrClassification(AbsTaskClassification):
         date=("2018-01-01", "2019-12-31"),
         domains=["News", "Social", "Written"],
         task_subtypes=["Claim verification"],
-        license="apache-2.0",
+        license="mit",
         annotations_creators="expert-annotated",
         dialect=["brazilian"],
         sample_creation="found",

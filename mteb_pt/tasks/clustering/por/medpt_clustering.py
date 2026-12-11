@@ -67,7 +67,7 @@ class MedPTClustering(AbsTaskClustering):
         date=("2024-01-01", "2024-12-31"),
         domains=["Medical", "Written"],
         task_subtypes=["Topic classification"],
-        license="cc-by-4.0",
+        license="not specified",
         annotations_creators="expert-annotated",
         dialect=["brazilian"],
         sample_creation="created",

@@ -54,7 +54,7 @@ class ToxSynPT(AbsTaskClassification):
         date=("2024-01-01", "2024-12-31"),
         domains=["Social", "Written"],
         task_subtypes=["Sentiment/Hate speech"],
-        license="cc-by-4.0",
+        license="not specified",
         annotations_creators="LM-generated",
         dialect=["brazilian"],
         sample_creation="LM-generated and verified",

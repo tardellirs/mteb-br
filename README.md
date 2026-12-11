@@ -161,7 +161,7 @@ Results computed with this package or `scripts/run_mteb_por_v2.py` use the paper
 
 A task is a candidate for inclusion if it:
 - Sources its data from **native** PT-BR (not machine-translated)
-- Has clear, permissive licensing
+- Has a clear license that permits research use
 - Discriminates across embedding models (i.e. not degenerate)
 
 Open an [issue using the task proposal template](https://github.com/tardellirs/mteb-br/issues/new?template=propose-task.yml) describing the dataset, license, size, and discrimination evidence.
