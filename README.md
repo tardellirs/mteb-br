@@ -9,7 +9,7 @@
 [![Org](https://img.shields.io/badge/🤗-MTEB--BR-green)](https://huggingface.co/MTEB-BR)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21087217.svg)](https://doi.org/10.5281/zenodo.21087217)
 [![License: Apache 2.0](https://img.shields.io/badge/License_(code)-Apache_2.0-blue)](LICENSE)
-[![License: CC-BY-4.0](https://img.shields.io/badge/License_(data)-CC--BY--4.0-orange)](https://creativecommons.org/licenses/by/4.0/)
+[![License: CC-BY-4.0](https://img.shields.io/badge/License_(results)-CC--BY--4.0-orange)](https://creativecommons.org/licenses/by/4.0/)
 
 </div>
 
@@ -24,7 +24,7 @@ A public benchmark for evaluating text embedding models on **native Brazilian Po
 | **MTEB-BR (por, v1)**: current | 21 | **188**: 168 on all 21 tasks (145 open-weight + 23 commercial APIs), plus 20 search-only models (17 late-interaction, 2 shimmer, BM25) | [Live leaderboard](https://huggingface.co/spaces/MTEB-BR/leaderboard) · being upstreamed to `mteb` ([#5936](https://github.com/embeddings-benchmark/mteb/pull/5936)) |
 | Paper version | 22 | 93: 73 open-weight + 20 commercial APIs | [arXiv 2607.04581](https://arxiv.org/abs/2607.04581) · [paper leaderboard](https://mteb-br-leaderboard.static.hf.space/paper-v0/index.html) · this package (tag [`paper-v0`](https://github.com/tardellirs/mteb-br/tree/paper-v0)) |
 
-v1 drops PortuLexRRIP and pins newer dataset revisions. The code in this repository is the **paper version**. Once v1 is merged into `mteb`, it will be available directly as `mteb.get_benchmark("MTEB-BR (por, v1)")`.
+v1 drops PortuLexRRIP, pins newer dataset revisions, embeds all documents in the clustering tasks (the paper version used mteb's default subsample), and keeps only single-specialty labels in MedPTClustering. The build scripts for the sampled v1 datasets are in the `mteb` PR (`scripts/data/`). The code in this repository is the **paper version**. Once v1 is merged into `mteb`, it will be available directly as `mteb.get_benchmark("MTEB-BR (por, v1)")`.
 
 ### Known issues in the paper version
 
@@ -35,6 +35,8 @@ The paper-version scores of three models come from broken runs under transformer
 | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Revision `bf3bf13` has no `tokenizer_class`, so the tokenizer loads as `BertTokenizer` and most Portuguese words become `<unk>`. The model repo fixed this in `e8f8c21`. | +0.30 |
 | `intfloat/e5-mistral-7b-instruct` | transformers v5 ignores `add_eos_token` in `tokenizer_config.json`, so `</s>` was not appended and last-token pooling used the wrong token. | +0.20 |
 | `nvidia/llama-embed-nemotron-8b` | Ran at revision `aa3b43a` through the generic Sentence Transformers wrapper instead of the model's own loader. | +0.31 |
+
+In MedPTClustering, the paper version (and the first v1 revision) has two overlapping clusters, "Psicólogo" and "Psicólogo, Psicanalista", because MedPT lists every specialty of the answering professional. v1 keeps only single-specialty labels (revision `5c0c9474`, "Nutricionista" replaces the duplicate), and all leaderboard models were re-run on it.
 
 `rufimelo/Legal-BERTimbau-sts-large` also scores higher in v1 (+0.10) with the same revision and loader; we have not found the cause yet. As a result, the paper's statement that the 22-task mean ranges from 0.248 (paraphrase-multilingual-MiniLM-L12-v2) to 0.682 is wrong, and so are the ranks of these models. An erratum will follow in the next arXiv revision. Reported in [#2](https://github.com/tardellirs/mteb-br/issues/2).
 
